@@ -556,40 +556,27 @@ body {
                     <li class="passes">passes: <em>2</em></li>
                     <li class="pending">pending: <em>0</em></li>
                     <li class="failures">failures: <em>0</em></li>
-                    <li class="duration">duration: <em>5.7s</em></li>
+                    <li class="duration">duration: <em>5.5s</em></li>
                 </ul>
             </div>
-            <ul id="report"><li class="suite"><h1>SauceDemo Automation Task</h1><ul><li class="test pass slow"><h2>Sukses Login ke SauceDemo<span class="duration">2936ms</span></h2><pre><code>async function () {
-    // Navigasi ke target URL
-    await driver.get(&#x27;https://www.saucedemo.com&#x27;); // [cite: 517]
-    // Definisi Element Locators
-    let inputUsername = await driver.findElement(By.css(&#x27;[data-test=&#x22;username&#x22;]&#x27;)); // [cite: 575]
-    let inputPassword = await driver.findElement(By.xpath(&#x27;//*[@data-test=&#x22;password&#x22;]&#x27;)); // [cite: 575]
-    let buttonLogin = await driver.findElement(By.className(&#x27;submit-button btn_action&#x27;)); // [cite: 575]
-    // Action: Input teks dan klik
-    await inputUsername.sendKeys(&#x27;standard_user&#x27;); // [cite: 577]
-    await inputPassword.sendKeys(&#x27;secret_sauce&#x27;); // [cite: 579]
-    await buttonLogin.click(); // [cite: 581]
-    // Assertion: Validasi keberhasilan login dengan mengecek judul halaman (title)
+            <ul id="report"><li class="suite"><h1>SauceDemo Automation Task - Sesi 10 Hooks</h1><ul><li class="test pass slow"><h2>Sukses Login ke SauceDemo<span class="duration">1790ms</span></h2><pre><code>async function () {
+    await driver.get(&#x27;https://www.saucedemo.com&#x27;);
+    let inputUsername = await driver.findElement(By.css(&#x27;[data-test=&#x22;username&#x22;]&#x27;));
+    let inputPassword = await driver.findElement(By.xpath(&#x27;//*[@data-test=&#x22;password&#x22;]&#x27;));
+    let buttonLogin = await driver.findElement(By.className(&#x27;submit-button btn_action&#x27;));
+    await inputUsername.sendKeys(&#x27;standard_user&#x27;);
+    await inputPassword.sendKeys(&#x27;secret_sauce&#x27;);
+    await buttonLogin.click();
     let title = await driver.getTitle();
-    assert.strictEqual(title, &#x27;Swag Labs&#x27;); // [cite: 619]
-    
-    // Assertion: Validasi elemen produk ter-display di halaman
-    let productsTitle = await driver.findElement(By.className(&#x27;title&#x27;));
-    let isTitleDisplayed = await productsTitle.isDisplayed(); // [cite: 625, 627]
-    assert.strictEqual(isTitleDisplayed, true); // [cite: 618]
-  }</code></pre></li><li class="test pass slow"><h2>Urutkan Produk dari A-Z<span class="duration">700ms</span></h2><pre><code>async function () {
-    // Action: Pilih item pada dropdown [cite: 553]
+    assert.strictEqual(title, &#x27;Swag Labs&#x27;);
+  }</code></pre></li><li class="test pass slow"><h2>Urutkan Produk dari A-Z<span class="duration">80ms</span></h2><pre><code>async function () {
     let sortDropdown = await driver.findElement(By.className(&#x27;product_sort_container&#x27;));
-    await sortDropdown.click(); // [cite: 570]
-    
-    // Mencari elemen opsi A to Z dan melakukan klik
+    await sortDropdown.click();
     let optionAZ = await driver.findElement(By.css(&#x27;option[value=&#x22;az&#x22;]&#x27;));
-    await optionAZ.click(); // [cite: 570]
-    // Assertion: Memastikan item pertama setelah diurutkan adalah &#x22;Sauce Labs Backpack&#x22;
+    await optionAZ.click();
     let firstProduct = await driver.findElement(By.className(&#x27;inventory_item_name&#x27;));
     let productName = await firstProduct.getText();
-    assert.strictEqual(productName, &#x27;Sauce Labs Backpack&#x27;); // [cite: 618]
+    assert.strictEqual(productName, &#x27;Sauce Labs Backpack&#x27;);
   }</code></pre></li></ul></li></ul>
         </div>
         <script>

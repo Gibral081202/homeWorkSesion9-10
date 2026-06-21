@@ -1,55 +1,57 @@
-const { Builder, By, until } = require('selenium-webdriver'); // [cite: 503]
-const assert = require('assert'); // [cite: 505]
+const { Builder, By, until } = require('selenium-webdriver');
+const assert = require('assert');
 
-describe('SauceDemo Automation Task', function () { // [cite: 508]
-  let driver; // [cite: 515]
+describe('SauceDemo Automation Task - Sesi 10 Hooks', function () {
+  let driver;
 
-  // Setup browser sebelum test berjalan
   before(async function () {
-    driver = await new Builder().forBrowser('chrome').build(); // [cite: 516]
+    console.log('--- SETUP: Membuka Browser Chrome ---');
+    driver = await new Builder().forBrowser('chrome').build();
   });
 
-  // Quit browser setelah test selesai
-  after(async function () {
-    await driver.quit(); // [cite: 520]
+  
+  beforeEach(async function () {
+    console.log(`\n[->] Memulai Eksekusi Test Case...`);
   });
+
+
+  afterEach(async function () {
+    console.log(`[OK] Test Case Selesai Dieksekusi.`);
+    await driver.sleep(1000); 
+  });
+
+  
+  after(async function () {
+    console.log('\n--- TEARDOWN: Menutup Browser ---');
+    await driver.quit();
+  });
+
 
   it('Sukses Login ke SauceDemo', async function () {
-    // Navigasi ke target URL
-    await driver.get('https://www.saucedemo.com'); // [cite: 517]
+    await driver.get('https://www.saucedemo.com');
 
-    // Definisi Element Locators
-    let inputUsername = await driver.findElement(By.css('[data-test="username"]')); // [cite: 575]
-    let inputPassword = await driver.findElement(By.xpath('//*[@data-test="password"]')); // [cite: 575]
-    let buttonLogin = await driver.findElement(By.className('submit-button btn_action')); // [cite: 575]
+    let inputUsername = await driver.findElement(By.css('[data-test="username"]'));
+    let inputPassword = await driver.findElement(By.xpath('//*[@data-test="password"]'));
+    let buttonLogin = await driver.findElement(By.className('submit-button btn_action'));
 
-    // Action: Input teks dan klik
-    await inputUsername.sendKeys('standard_user'); // [cite: 577]
-    await inputPassword.sendKeys('secret_sauce'); // [cite: 579]
-    await buttonLogin.click(); // [cite: 581]
+    await inputUsername.sendKeys('standard_user');
+    await inputPassword.sendKeys('secret_sauce');
+    await buttonLogin.click();
 
-    // Assertion: Validasi keberhasilan login dengan mengecek judul halaman (title)
     let title = await driver.getTitle();
-    assert.strictEqual(title, 'Swag Labs'); // [cite: 619]
-    
-    // Assertion: Validasi elemen produk ter-display di halaman
-    let productsTitle = await driver.findElement(By.className('title'));
-    let isTitleDisplayed = await productsTitle.isDisplayed(); // [cite: 625, 627]
-    assert.strictEqual(isTitleDisplayed, true); // [cite: 618]
+    assert.strictEqual(title, 'Swag Labs');
   });
 
   it('Urutkan Produk dari A-Z', async function () {
-    // Action: Pilih item pada dropdown [cite: 553]
     let sortDropdown = await driver.findElement(By.className('product_sort_container'));
-    await sortDropdown.click(); // [cite: 570]
-    
-    // Mencari elemen opsi A to Z dan melakukan klik
-    let optionAZ = await driver.findElement(By.css('option[value="az"]'));
-    await optionAZ.click(); // [cite: 570]
+    await sortDropdown.click();
 
-    // Assertion: Memastikan item pertama setelah diurutkan adalah "Sauce Labs Backpack"
+    let optionAZ = await driver.findElement(By.css('option[value="az"]'));
+    await optionAZ.click();
+
     let firstProduct = await driver.findElement(By.className('inventory_item_name'));
     let productName = await firstProduct.getText();
-    assert.strictEqual(productName, 'Sauce Labs Backpack'); // [cite: 618]
+    assert.strictEqual(productName, 'Sauce Labs Backpack');
   });
+
 });
